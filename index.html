@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeDesk — Your Personal Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/main.css" />
+  <link rel="stylesheet" href="/src/css/layout.css" />
+  <link rel="stylesheet" href="/src/css/components.css" />
+  <link rel="stylesheet" href="/src/css/modules.css" />
+</head>
+<body>
+
+  <!-- Supabase Configuration Warning Banner -->
+  <div id="config-warning-banner" class="hidden" style="background: #fef3c7; color: #92400e; padding: 0.85rem 1.5rem; border-bottom: 2px solid #f59e0b; font-size: 0.9rem;">
+    <strong>⚠️ Supabase Configuration Missing:</strong> Please create a <code>.env.local</code> file in your project folder with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>. Check <code>.env.example</code> for details.
+  </div>
+
+  <!-- AUTH / LANDING WRAPPER -->
+  <div id="auth-wrapper" class="auth-hero-section">
+    <div class="auth-logo">
+      <span>🗂️</span> LifeDesk
+    </div>
+    <div class="auth-subtitle">Your Integrated Personal Management System</div>
+
+    <div class="auth-tabs">
+      <button id="tab-login" class="auth-tab active">Sign In</button>
+      <button id="tab-register" class="auth-tab">Create Account</button>
+    </div>
+
+    <!-- Login Box -->
+    <div id="login-box">
+      <form id="login-form">
+        <div class="form-group text-left">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="name@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group text-left">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In to LifeDesk</button>
+      </form>
+    </div>
+
+    <!-- Register Box -->
+    <div id="register-box" class="hidden">
+      <form id="register-form">
+        <div class="form-group text-left">
+          <label class="form-label" for="register-name">Full Name</label>
+          <input type="text" id="register-name" class="form-control" placeholder="e.g. Rahul Sharma" required />
+        </div>
+        <div class="form-group text-left">
+          <label class="form-label" for="register-email">Email Address</label>
+          <input type="email" id="register-email" class="form-control" placeholder="name@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group text-left">
+          <label class="form-label" for="register-password">Password (min 6 characters)</label>
+          <input type="password" id="register-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+        </div>
+        <div class="form-group text-left">
+          <label class="form-label" for="register-confirm-password">Confirm Password</label>
+          <input type="password" id="register-confirm-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED APP SHELL -->
+  <div id="app-shell" class="app-container hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>🗂️</span> LifeDesk
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" data-view="dashboard">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a class="nav-link" data-view="expenses">
+          <span class="icon">💳</span> Expenses & Income
+        </a>
+        <a class="nav-link" data-view="assets">
+          <span class="icon">💻</span> Assets
+        </a>
+        <a class="nav-link" data-view="documents">
+          <span class="icon">📁</span> Documents
+        </a>
+        <a class="nav-link" data-view="bills">
+          <span class="icon">🧾</span> Bills
+        </a>
+        <a class="nav-link" data-view="reminders">
+          <span class="icon">⏰</span> Reminders
+        </a>
+        <a class="nav-link" data-view="maintenance">
+          <span class="icon">🛠️</span> Maintenance
+        </a>
+        <a class="nav-link" data-view="reports">
+          <span class="icon">📈</span> Analytics & Reports
+        </a>
+        <a class="nav-link" data-view="profile">
+          <span class="icon">👤</span> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-profile">
+          <div id="sidebar-user-avatar" class="user-avatar">U</div>
+          <div class="user-meta">
+            <div id="sidebar-user-name" class="name">User</div>
+            <div id="sidebar-user-email" class="email">user@lifedesk.com</div>
+          </div>
+        </div>
+        <button class="btn btn-icon btn-logout" title="Sign Out">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
+          <h1 id="current-page-title" class="page-title">Dashboard Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm btn-secondary btn-logout">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Views -->
+      <main class="content-area">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- Stat Cards -->
+          <div class="stat-grid">
+            <div class="stat-card" data-goto="expenses">
+              <div class="stat-info">
+                <div class="stat-label">This Month's Spending</div>
+                <div id="stat-monthly-expense" class="stat-value">₹0.00</div>
+              </div>
+              <div class="stat-icon danger">💳</div>
+            </div>
+
+            <div class="stat-card" data-goto="assets">
+              <div class="stat-info">
+                <div class="stat-label">Total Assets Value</div>
+                <div id="stat-total-assets" class="stat-value">₹0.00 (0)</div>
+              </div>
+              <div class="stat-icon primary">💻</div>
+            </div>
+
+            <div class="stat-card" data-goto="bills">
+              <div class="stat-info">
+                <div class="stat-label">Pending Bills</div>
+                <div id="stat-pending-bills" class="stat-value">₹0.00 (0)</div>
+              </div>
+              <div class="stat-icon warning">🧾</div>
+            </div>
+
+            <div class="stat-card" data-goto="reminders">
+              <div class="stat-info">
+                <div class="stat-label">Pending Reminders</div>
+                <div id="stat-pending-reminders" class="stat-value">0 Tasks</div>
+              </div>
+              <div class="stat-icon info">⏰</div>
+            </div>
+
+            <div class="stat-card" data-goto="documents">
+              <div class="stat-info">
+                <div class="stat-label">Expiring Documents</div>
+                <div id="stat-expiring-docs" class="stat-value">0 Documents</div>
+              </div>
+              <div class="stat-icon warning">📁</div>
+            </div>
+          </div>
+
+          <!-- Quick Action Bar -->
+          <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-body flex items-center justify-between" style="padding: 1rem 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+              <span class="font-semibold text-muted" style="font-size: 0.9rem;">⚡ Quick Actions:</span>
+              <div class="flex gap-2" style="flex-wrap: wrap;">
+                <button id="btn-quick-expense" class="btn btn-sm btn-primary">+ Add Expense</button>
+                <button id="btn-quick-asset" class="btn btn-sm btn-secondary">+ Add Asset</button>
+                <button id="btn-quick-doc" class="btn btn-sm btn-secondary">+ Add Document</button>
+                <button id="btn-quick-bill" class="btn btn-sm btn-secondary">+ Add Bill</button>
+                <button id="btn-quick-reminder" class="btn btn-sm btn-secondary">+ Add Reminder</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Charts -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Expense Category Breakdown</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="chart-expense-category"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Monthly Cashflow (Income vs Expenses)</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="chart-monthly-trend"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Attention Items Section -->
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Upcoming Bills Due Soon</h3>
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('bills')">View All</button>
+              </div>
+              <div class="card-body">
+                <div id="dashboard-due-bills" class="due-item-list"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Expiring Documents</h3>
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('documents')">View All</button>
+              </div>
+              <div class="card-body">
+                <div id="dashboard-expiring-docs" class="due-item-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pending Reminders Row -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Pending Reminders & Tasks</h3>
+              <button class="btn btn-sm btn-secondary" onclick="navigateTo('reminders')">Manage Reminders</button>
+            </div>
+            <div class="card-body">
+              <div id="dashboard-pending-reminders" class="due-item-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. EXPENSES & INCOME VIEW -->
+        <section id="view-expenses" class="view-section">
+          <div class="module-header-actions">
+            <div class="search-filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="expenses-search" class="form-control" placeholder="Search by note, merchant or category..." />
+              </div>
+              <select id="expenses-filter-category" class="form-control" style="max-width: 180px;">
+                <option value="all">All Categories</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Dining Out">Dining Out</option>
+                <option value="Fuel">Fuel</option>
+                <option value="Rent">Rent</option>
+                <option value="Internet">Internet</option>
+                <option value="Mobile Recharge">Mobile Recharge</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Education">Education</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="expenses-total-amount" class="badge badge-neutral" style="font-size: 0.85rem; padding: 0.5rem 0.75rem;">₹0.00</span>
+              <button id="btn-add-expense" class="btn btn-primary">+ Add Record</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Note / Description</th>
+                    <th>Payment Mode</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-table-body"></tbody>
+              </table>
+            </div>
+            <div id="expenses-empty-state" class="empty-state hidden">
+              <div class="empty-state-icon">💳</div>
+              <div class="empty-state-title">No expenses or income recorded yet</div>
+              <div class="empty-state-text">Track your everyday spending, bills, and earnings in one organized table.</div>
+              <button class="btn btn-primary" onclick="openExpenseModal()">+ Add Your First Record</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ASSETS VIEW -->
+        <section id="view-assets" class="view-section">
+          <div class="module-header-actions">
+            <div class="search-filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="assets-search" class="form-control" placeholder="Search assets by name or notes..." />
+              </div>
+              <select id="assets-filter-category" class="form-control" style="max-width: 180px;">
+                <option value="all">All Categories</option>
+                <option value="Vehicle">Vehicle</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Home Appliance">Home Appliance</option>
+                <option value="Networking">Networking</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="assets-total-value" class="badge badge-neutral" style="font-size: 0.85rem; padding: 0.5rem 0.75rem;">Total Value: ₹0.00</span>
+              <button id="btn-add-asset" class="btn btn-primary">+ Add Asset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Asset Name</th>
+                    <th>Category</th>
+                    <th>Purchase Date</th>
+                    <th>Purchase Price</th>
+                    <th>Warranty Status</th>
+                    <th>Notes</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="assets-table-body"></tbody>
+              </table>
+            </div>
+            <div id="assets-empty-state" class="empty-state hidden">
+              <div class="empty-state-icon">💻</div>
+              <div class="empty-state-title">No assets registered yet</div>
+              <div class="empty-state-text">Keep track of your bike, laptop, smartphone, home appliances, and their warranties.</div>
+              <button class="btn btn-primary" onclick="openAssetModal()">+ Register New Asset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DOCUMENTS VIEW -->
+        <section id="view-documents" class="view-section">
+          <div class="module-header-actions">
+            <div class="search-filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="documents-search" class="form-control" placeholder="Search documents by name or notes..." />
+              </div>
+              <select id="documents-filter-category" class="form-control" style="max-width: 180px;">
+                <option value="all">All Categories</option>
+                <option value="Identity">Identity (Aadhaar / PAN)</option>
+                <option value="Travel">Travel (Passport / Visa)</option>
+                <option value="Vehicle">Vehicle (DL / RC / PUC)</option>
+                <option value="Insurance">Insurance Policy</option>
+                <option value="Academic">Academic Certificate</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="documents-total-count" class="badge badge-neutral" style="font-size: 0.85rem; padding: 0.5rem 0.75rem;">0 Documents</span>
+              <button id="btn-add-document" class="btn btn-primary">+ Add Document</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Document Name</th>
+                    <th>Category</th>
+                    <th>Issue Date</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="documents-table-body"></tbody>
+              </table>
+            </div>
+            <div id="documents-empty-state" class="empty-state hidden">
+              <div class="empty-state-icon">📁</div>
+              <div class="empty-state-title">No documents logged yet</div>
+              <div class="empty-state-text">Never miss a passport renewal, driving licence renewal, or insurance expiry again.</div>
+              <button class="btn btn-primary" onclick="openDocumentModal()">+ Add Your First Document</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. BILLS VIEW -->
+        <section id="view-bills" class="view-section">
+          <div class="module-header-actions">
+            <div class="search-filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="bills-search" class="form-control" placeholder="Search bills by name or notes..." />
+              </div>
+              <select id="bills-filter-status" class="form-control" style="max-width: 160px;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending Only</option>
+                <option value="Paid">Paid Only</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="bills-pending-total" class="badge badge-warning" style="font-size: 0.85rem; padding: 0.5rem 0.75rem;">Pending: ₹0.00</span>
+              <button id="btn-add-bill" class="btn btn-primary">+ Add Bill</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bill Name</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bills-table-body"></tbody>
+              </table>
+            </div>
+            <div id="bills-empty-state" class="empty-state hidden">
+              <div class="empty-state-icon">🧾</div>
+              <div class="empty-state-title">No bills found</div>
+              <div class="empty-state-text">Track your electricity, internet, mobile recharge, and loan dues before they are overdue.</div>
+              <button class="btn btn-primary" onclick="openBillModal()">+ Add Bill Record</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REMINDERS VIEW -->
+        <section id="view-reminders" class="view-section">
+          <div class="module-header-actions">
+            <div class="search-filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="reminders-search" class="form-control" placeholder="Search reminders..." />
+              </div>
+              <select id="reminders-filter-status" class="form-control" style="max-width: 160px;">
+                <option value="all">All Reminders</option>
+                <option value="Pending">Pending Only</option>
+                <option value="Completed">Completed Only</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="reminders-pending-count" class="badge badge-info" style="font-size: 0.85rem; padding: 0.5rem 0.75rem;">0 Pending</span>
+              <button id="btn-add-reminder" class="btn btn-primary">+ Add Reminder</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;">Done</th>
+                    <th>Task / Reminder Title</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reminders-table-body"></tbody>
+              </table>
+            </div>
+            <div id="reminders-empty-state" class="empty-state hidden">
+              <div class="empty-state-icon">⏰</div>
+              <div class="empty-state-title">No reminders created yet</div>
+              <div class="empty-state-text">Keep your daily to-dos and project milestones on track with deadlines and priorities.</div>
+              <button class="btn btn-primary" onclick="openReminderModal()">+ Add New Reminder</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. MAINTENANCE VIEW -->
+        <section id="view-maintenance" class="view-section">
+          <div class="module-header-actions">
+            <div class="search-filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="maintenance-search" class="form-control" placeholder="Search service history by description..." />
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="maintenance-total-cost" class="badge badge-neutral" style="font-size: 0.85rem; padding: 0.5rem 0.75rem;">Total Spent: ₹0.00</span>
+              <button id="btn-add-maintenance" class="btn btn-primary">+ Add Maintenance Log</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Service Date</th>
+                    <th>Linked Asset</th>
+                    <th>Description</th>
+                    <th>Service Cost</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="maintenance-table-body"></tbody>
+              </table>
+            </div>
+            <div id="maintenance-empty-state" class="empty-state hidden">
+              <div class="empty-state-icon">🛠️</div>
+              <div class="empty-state-title">No maintenance history recorded</div>
+              <div class="empty-state-text">Record vehicle servicing, battery replacements, laptop repairs, and appliance upkeep.</div>
+              <button class="btn btn-primary" onclick="openMaintenanceModal()">+ Add Maintenance Log</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. REPORTS / ANALYTICS VIEW -->
+        <section id="view-reports" class="view-section">
+          <!-- KPI Summary -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Total Expenses Recorded</div>
+                <div id="reports-total-spent" class="stat-value text-danger">₹0.00</div>
+              </div>
+              <div class="stat-icon danger">📉</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Total Income Recorded</div>
+                <div id="reports-total-income" class="stat-value text-success">₹0.00</div>
+              </div>
+              <div class="stat-icon success">📈</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Net Balance</div>
+                <div id="reports-net-balance" class="stat-value">₹0.00</div>
+              </div>
+              <div class="stat-icon info">⚖️</div>
+            </div>
+          </div>
+
+          <!-- Reports Charts -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Expense Distribution by Category</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="chart-reports-expense-cat"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Monthly Cashflow Comparison</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="chart-reports-monthly-trend"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Asset Portfolio by Category</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="chart-reports-asset-cat"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. PROFILE VIEW -->
+        <section id="view-profile" class="view-section">
+          <div style="max-width: 650px; margin: 0 auto;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">User Profile Details</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="profile-display-name" class="form-control" readonly />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Registered Email</label>
+                  <input type="email" id="profile-display-email" class="form-control" readonly />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Supabase Auth UID</label>
+                  <input type="text" id="profile-user-id" class="form-control" readonly style="font-family: monospace; font-size: 0.85rem;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Account Created</label>
+                  <input type="text" id="profile-created-at" class="form-control" readonly />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Database & Security Information</h3>
+              </div>
+              <div class="card-body" style="font-size: 0.9rem; line-height: 1.6;">
+                <p><strong>Database:</strong> PostgreSQL (Hosted on Supabase Cloud)</p>
+                <p><strong>Security Model:</strong> Row Level Security (RLS) active on all 7 tables.</p>
+                <p><strong>Data Isolation:</strong> Queries are restricted to <code>auth.uid() = user_id</code> to guarantee zero cross-user access.</p>
+                <p><strong>Normalization:</strong> 3NF (Third Normal Form) with foreign key relationships between Users, Assets, Maintenance, Documents, Bills, and Reminders.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Expense Modal -->
+  <div id="modal-expense" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="expense-modal-title" class="modal-title">Add Expense / Income</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="expense-form">
+        <input type="hidden" id="expense-id" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="expense-amount">Amount (₹)*</label>
+              <input type="number" id="expense-amount" class="form-control" step="0.01" min="0.01" placeholder="e.g. 1500" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="expense-type">Type*</label>
+              <select id="expense-type" class="form-control" required>
+                <option value="Expense">Expense</option>
+                <option value="Income">Income</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="expense-category">Category*</label>
+              <select id="expense-category" class="form-control" required>
+                <option value="Groceries">Groceries</option>
+                <option value="Dining Out">Dining Out</option>
+                <option value="Fuel">Fuel</option>
+                <option value="Rent">Rent</option>
+                <option value="Internet">Internet</option>
+                <option value="Mobile Recharge">Mobile Recharge</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Education">Education</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="expense-payment-mode">Payment Mode</label>
+              <select id="expense-payment-mode" class="form-control">
+                <option value="UPI">UPI</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expense-date">Date*</label>
+            <input type="date" id="expense-date" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expense-note">Description / Note</label>
+            <input type="text" id="expense-note" class="form-control" placeholder="e.g. Weekly supermarket shopping" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Asset Modal -->
+  <div id="modal-asset" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="asset-modal-title" class="modal-title">Add New Asset</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="asset-form">
+        <input type="hidden" id="asset-id" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="asset-name">Asset Name*</label>
+              <input type="text" id="asset-name" class="form-control" placeholder="e.g. MacBook Pro, Royal Enfield Bike" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="asset-category">Category*</label>
+              <select id="asset-category" class="form-control" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Vehicle">Vehicle</option>
+                <option value="Home Appliance">Home Appliance</option>
+                <option value="Networking">Networking</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="asset-purchase-price">Purchase Price (₹)</label>
+              <input type="number" id="asset-purchase-price" class="form-control" step="0.01" min="0" placeholder="e.g. 75000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="asset-purchase-date">Purchase Date</label>
+              <input type="date" id="asset-purchase-date" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="asset-warranty-end-date">Warranty End Date</label>
+            <input type="date" id="asset-warranty-end-date" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="asset-notes">Notes / Serial Number</label>
+            <textarea id="asset-notes" class="form-control" rows="2" placeholder="Model number, store purchased from, condition..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Asset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Document Modal -->
+  <div id="modal-document" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="document-modal-title" class="modal-title">Add Document</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="document-form">
+        <input type="hidden" id="document-id" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="document-name">Document Name*</label>
+              <input type="text" id="document-name" class="form-control" placeholder="e.g. Passport, Driving Licence, Health Insurance" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="document-category">Category*</label>
+              <select id="document-category" class="form-control" required>
+                <option value="Identity">Identity (Aadhaar / PAN)</option>
+                <option value="Travel">Travel (Passport / Visa)</option>
+                <option value="Vehicle">Vehicle (DL / RC / PUC)</option>
+                <option value="Insurance">Insurance Policy</option>
+                <option value="Academic">Academic Certificate</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="document-issue-date">Issue Date</label>
+              <input type="date" id="document-issue-date" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="document-expiry-date">Expiry Date</label>
+              <input type="date" id="document-expiry-date" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="document-notes">Notes / Reference ID</label>
+            <input type="text" id="document-notes" class="form-control" placeholder="e.g. Policy number, issuing authority..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Bill Modal -->
+  <div id="modal-bill" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="bill-modal-title" class="modal-title">Add Bill</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="bill-form">
+        <input type="hidden" id="bill-id" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="bill-name">Bill Name*</label>
+              <input type="text" id="bill-name" class="form-control" placeholder="e.g. Jio Fiber, Electricity Bill, Flat Rent" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill-amount">Amount (₹)*</label>
+              <input type="number" id="bill-amount" class="form-control" step="0.01" min="0.01" placeholder="e.g. 1200" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="bill-due-date">Due Date*</label>
+              <input type="date" id="bill-due-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill-status">Status*</label>
+              <select id="bill-status" class="form-control" required>
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="bill-category">Category</label>
+              <select id="bill-category" class="form-control">
+                <option value="Utilities">Utilities</option>
+                <option value="Rent">Rent</option>
+                <option value="Internet">Internet</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Subscription">Subscription</option>
+                <option value="EMI">EMI / Loan</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bill-notes">Notes</label>
+              <input type="text" id="bill-notes" class="form-control" placeholder="Account #, bill period..." />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Bill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Reminder Modal -->
+  <div id="modal-reminder" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="reminder-modal-title" class="modal-title">Add Reminder</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="reminder-form">
+        <input type="hidden" id="reminder-id" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="reminder-title">Reminder Title*</label>
+            <input type="text" id="reminder-title" class="form-control" placeholder="e.g. Schedule bike general servicing" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reminder-due-date">Due Date*</label>
+              <input type="date" id="reminder-due-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reminder-priority">Priority*</label>
+              <select id="reminder-priority" class="form-control" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reminder-status">Status</label>
+              <select id="reminder-status" class="form-control">
+                <option value="Pending" selected>Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reminder-notes">Additional Notes</label>
+              <input type="text" id="reminder-notes" class="form-control" placeholder="Optional notes or details" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Reminder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Maintenance Modal -->
+  <div id="modal-maintenance" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="maintenance-modal-title" class="modal-title">Add Maintenance Record</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="maintenance-form">
+        <input type="hidden" id="maintenance-id" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="maintenance-asset-id">Linked Asset</label>
+              <select id="maintenance-asset-id" class="form-control">
+                <option value="">-- No specific asset (General) --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="maintenance-service-date">Service Date*</label>
+              <input type="date" id="maintenance-service-date" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="maintenance-cost">Service Cost (₹)</label>
+            <input type="number" id="maintenance-cost" class="form-control" step="0.01" min="0" placeholder="e.g. 1850" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="maintenance-description">Service Description*</label>
+            <textarea id="maintenance-description" class="form-control" rows="3" placeholder="Oil change, brake pad replacement, filter clean..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Maintenance Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App Entry -->
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>
