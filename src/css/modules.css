@@ -1469,6 +1469,12 @@
   border-top: 1px solid #e2e8f0;
 }
 
+.team-page-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
 .team-section-header {
   display: flex;
   flex-direction: column;

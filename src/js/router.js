@@ -50,7 +50,8 @@ export function navigateTo(viewName) {
       maintenance: 'Maintenance Records',
       reports: 'Analytics & Visualization Reports',
       eda: 'EDA Lab & Exploratory Analytics',
-      profile: 'User Profile & Settings'
+      profile: 'User Profile & Settings',
+      team: 'Team & Contributions'
     };
     pageTitle.textContent = titles[viewName] || 'LifeDesk';
   }
