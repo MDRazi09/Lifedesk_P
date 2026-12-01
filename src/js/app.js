@@ -18,11 +18,13 @@ import { renderExpenseCategoryChart, renderMonthlyTrendChart, renderAssetCategor
 import { isConfigured } from './config/supabase.js';
 import { closeModal, showToast } from './utils/dom.js';
 import { formatDate, formatCurrency } from './utils/formatters.js';
+import { initInteractiveHeadings, setInteractiveHeadingText } from './utils/textRepel.js';
 
 async function bootstrap() {
   console.log('Initializing LifeDesk...');
 
   // Setup UI event listeners
+  initInteractiveHeadings();
   setupAuthUI();
   setupRouter();
   setupDashboardUI();
@@ -271,7 +273,7 @@ function updateProfileView() {
     const initials = displayName.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase();
     heroAvatar.textContent = demoActive ? '🌟' : (initials || 'U');
   }
-  if (heroName) heroName.textContent = displayName;
+  if (heroName) setInteractiveHeadingText(heroName, displayName);
   if (heroEmail) heroEmail.textContent = displayEmail;
   if (accountBadge) {
     accountBadge.textContent = demoActive ? 'Demo Mode' : 'Active Account';
