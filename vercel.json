@@ -4,10 +4,6 @@
     "app": {
       "root": ".",
       "framework": "vite"
-    },
-    "eda": {
-      "root": "eda",
-      "runtime": "python"
     }
   },
   "rewrites": [
