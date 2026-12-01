@@ -889,69 +889,89 @@
 
         <!-- EDA LAB VIEW (Data Analytics & Exploratory Data Analysis) -->
         <section id="view-eda" class="view-section">
-          <!-- Dataset Overview Header -->
-          <div class="card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
-            <div class="card-body" style="padding: 1.25rem 1.5rem;">
-              <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-                <div>
-                  <h2 style="font-size: 1.35rem; font-weight: 700; color: #1e1b4b; margin-bottom: 0.25rem;">
-                    🔬 LifeDesk Exploratory Data Analysis (EDA) Lab
-                  </h2>
-                  <p class="text-muted" style="margin: 0; font-size: 0.9rem;">
-                    Academic dataset analytics suite evaluating <strong>1,100 synthetic personal finance records</strong> across DBMS 3NF entity structures, data cleaning audits, descriptive statistics, and interactive Chart.js visualizations.
-                  </p>
+          <!-- Colorful Gradient Hero Header & Action Toolbar -->
+          <div class="eda-hero-card">
+            <div class="eda-hero-grid-bg" aria-hidden="true"></div>
+            <div class="eda-hero-inner">
+              <div class="eda-hero-left">
+                <div class="eda-hero-title-row">
+                  <span class="eda-flask-badge" aria-hidden="true">🔬</span>
+                  <h2 class="eda-hero-title">LifeDesk Exploratory Data Analysis (EDA) Lab</h2>
                 </div>
-                <div class="flex items-center gap-2" style="flex-wrap: wrap;">
-                  <button id="btn-eda-simulate-clean" class="btn btn-sm btn-secondary" title="Run non-destructive audit test">🧹 Run Cleaning Audit</button>
-                  <button id="btn-eda-download-csv" class="btn btn-sm btn-primary" title="Download synthetic dataset as CSV">⬇️ Download CSV</button>
-                  <label class="btn btn-sm btn-secondary" style="margin: 0; cursor: pointer;" title="Upload custom CSV for client-side evaluation">
-                    📂 Upload Custom CSV
-                    <input type="file" id="eda-csv-upload-input" accept=".csv" class="hidden" />
-                  </label>
+                <p class="eda-hero-subtitle">
+                  Interactive data science studio evaluating <strong>1,100 synthetic personal finance records</strong>—combining automated data quality audits, parametric statistics, and live Chart.js visual insights.
+                </p>
+                <div class="eda-domain-pills">
+                  <span class="eda-domain-pill pill-indigo">DBMS 3NF Entity Model</span>
+                  <span class="eda-domain-pill pill-emerald">Automated Data Cleaning</span>
+                  <span class="eda-domain-pill pill-violet">Parametric Stats</span>
+                  <span class="eda-domain-pill pill-cyan">Chart.js Visuals</span>
                 </div>
+              </div>
+
+              <div class="eda-hero-actions">
+                <button id="btn-eda-simulate-clean" type="button" class="btn btn-sm eda-btn-audit" title="Run non-destructive audit test">
+                  <span>✨ Run Cleaning Audit</span>
+                </button>
+                <button id="btn-eda-download-csv" type="button" class="btn btn-sm eda-btn-download" title="Download synthetic dataset as CSV">
+                  <span>⬇️ Download CSV</span>
+                </button>
+                <label id="eda-upload-dropzone" class="btn btn-sm eda-btn-upload" title="Upload custom CSV for client-side evaluation">
+                  <span>📂 Upload Custom CSV</span>
+                  <input type="file" id="eda-csv-upload-input" accept=".csv" class="hidden" />
+                </label>
+                <span id="eda-audit-live-badge" class="eda-audit-live-badge hidden">✓ Audit Passed</span>
               </div>
             </div>
           </div>
 
-          <!-- Overview Stat Cards -->
-          <div class="stat-grid" style="margin-bottom: 1.5rem;">
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Total Analyzed Records</div>
-                <div id="eda-total-rows" class="stat-value">1,100</div>
+          <!-- Color-Coded KPI Summary Cards -->
+          <div class="eda-kpi-grid">
+            <div class="eda-kpi-card kpi-theme-indigo">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Total Analyzed Records</span>
+                <span class="eda-kpi-icon icon-theme-indigo">🔢</span>
               </div>
-              <div class="stat-icon primary">🔢</div>
+              <div id="eda-total-rows" class="eda-kpi-value tabular-nums">1,100</div>
+              <div class="eda-kpi-caption">Synthetic 3NF finance entries</div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Feature Columns</div>
-                <div id="eda-total-cols" class="stat-value">12</div>
+            <div class="eda-kpi-card kpi-theme-violet">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Feature Columns</span>
+                <span class="eda-kpi-icon icon-theme-violet">📐</span>
               </div>
-              <div class="stat-icon info">📐</div>
+              <div id="eda-total-cols" class="eda-kpi-value tabular-nums">40</div>
+              <div class="eda-kpi-caption">Categorical &amp; numerical attributes</div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Sample Total Spend</div>
-                <div id="eda-total-spend" class="stat-value text-danger">₹0.00</div>
+            <div class="eda-kpi-card kpi-theme-emerald">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Sample Total Spend</span>
+                <span class="eda-kpi-icon icon-theme-emerald">💳</span>
               </div>
-              <div class="stat-icon danger">💳</div>
+              <div id="eda-total-spend" class="eda-kpi-value tabular-nums">₹0.00</div>
+              <div class="eda-kpi-caption">Cumulative dataset expenditure</div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-info">
-                <div class="stat-label">Dataset Time Horizon</div>
-                <div id="eda-date-range" class="stat-value" style="font-size: 1rem; line-height: 1.4;">2024-01-01 to 2026-11-20</div>
+            <div class="eda-kpi-card kpi-theme-amber">
+              <div class="eda-kpi-head">
+                <span class="eda-kpi-label">Dataset Time Horizon</span>
+                <span class="eda-kpi-icon icon-theme-amber">📅</span>
               </div>
-              <div class="stat-icon warning">📅</div>
+              <div id="eda-date-range" class="eda-kpi-value eda-kpi-date tabular-nums">2025-10-01 to 2026-10-19</div>
+              <div id="eda-date-span-caption" class="eda-kpi-caption">Historical transaction span</div>
             </div>
           </div>
 
           <!-- Section 1: Data Cleaning & Integrity Summary -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">1. Data Quality & Cleaning Audit Summary</h3>
+          <div class="card eda-section-card eda-accent-emerald">
+            <div class="card-header eda-card-header">
+              <div>
+                <h3 class="card-title">1. Data Quality &amp; Cleaning Audit Summary</h3>
+                <p class="eda-card-sub">Automated integrity verification across primary keys, missingness, and currency constraints</p>
+              </div>
+              <span class="badge badge-success">Pipeline Ready</span>
             </div>
             <div class="card-body">
               <div id="eda-cleaning-summary">
@@ -960,20 +980,23 @@
             </div>
           </div>
 
-          <!-- Section 2: Descriptive Statistics Table -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">2. Parametric Descriptive Statistics</h3>
+          <!-- Section 2: Parametric Descriptive Statistics Table -->
+          <div class="card eda-section-card eda-accent-indigo">
+            <div class="card-header eda-card-header">
+              <div>
+                <h3 class="card-title">2. Parametric Descriptive Statistics</h3>
+                <p class="eda-card-sub">Tip: When <strong>Mean (&mu;) &gt; Median (Q2)</strong>, the distribution is right-skewed—high-value outliers pull the average upward.</p>
+              </div>
             </div>
             <div class="table-responsive">
-              <table class="data-table">
+              <table class="data-table eda-stats-table">
                 <thead>
                   <tr>
                     <th>Variable (Feature)</th>
                     <th>Count (N)</th>
-                    <th>Mean (μ)</th>
+                    <th>Mean (&mu;)</th>
                     <th>Median (Q2)</th>
-                    <th>Std Dev (σ)</th>
+                    <th>Std Dev (&sigma;)</th>
                     <th>Min</th>
                     <th>Max</th>
                   </tr>
@@ -985,60 +1008,78 @@
             </div>
           </div>
 
-          <!-- Section 3: Visualizations Grid -->
-          <div class="card-header" style="padding-left: 0; padding-right: 0; margin-bottom: 0.75rem;">
+          <!-- Section 3: Interactive Exploratory Visualizations -->
+          <div class="eda-section-heading">
             <h3 class="card-title" style="font-size: 1.15rem;">3. Interactive Exploratory Visualizations</h3>
+            <span class="eda-section-tag">Live Chart.js Studio</span>
           </div>
-          <div class="charts-grid">
-            <div class="card chart-card">
-              <div class="card-header">
+
+          <div class="charts-grid eda-charts-grid">
+            <div class="card eda-section-card eda-accent-indigo chart-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">Monthly Expenditure Trend</h3>
+                <span class="badge badge-info">Gradient Trend</span>
               </div>
-              <div class="card-body">
+              <div class="card-body eda-chart-body">
                 <div class="chart-canvas-container">
                   <canvas id="eda-chart-monthly"></canvas>
                 </div>
+                <p id="eda-takeaway-monthly" class="eda-chart-takeaway">Loading monthly trend insight...</p>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
+            <div class="card eda-section-card eda-accent-violet chart-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">Spending by Category Distribution</h3>
+                <span class="badge badge-neutral">Category Share</span>
               </div>
-              <div class="card-body">
+              <div class="card-body eda-chart-body">
                 <div class="chart-canvas-container">
                   <canvas id="eda-chart-category"></canvas>
                 </div>
+                <p id="eda-takeaway-category" class="eda-chart-takeaway">Loading category insight...</p>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
+            <div class="card eda-section-card eda-accent-cyan chart-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">Payment Mode Share</h3>
+                <span class="badge badge-info">Channel Adoption</span>
               </div>
-              <div class="card-body">
+              <div class="card-body eda-chart-body">
                 <div class="chart-canvas-container">
                   <canvas id="eda-chart-payment"></canvas>
                 </div>
+                <p id="eda-takeaway-payment" class="eda-chart-takeaway">Loading payment channel insight...</p>
               </div>
             </div>
 
-            <div class="card chart-card">
-              <div class="card-header">
-                <h3 class="card-title">Need Classification (Essential vs Non-Essential)</h3>
+            <!-- Wide 2-Column Need Classification + 50/30/20 Health Breakdown -->
+            <div class="card eda-section-card eda-accent-emerald eda-wide-feature-card">
+              <div class="card-header eda-card-header">
+                <div>
+                  <h3 class="card-title">Need Classification (Essential vs. Non-Essential)</h3>
+                  <p class="eda-card-sub">50/30/20 budget allocation benchmark &amp; capital split</p>
+                </div>
+                <span class="badge badge-success">Financial Health</span>
               </div>
-              <div class="card-body">
-                <div class="chart-canvas-container">
-                  <canvas id="eda-chart-need"></canvas>
+              <div class="card-body eda-need-split">
+                <div class="eda-need-chart-col">
+                  <div class="chart-canvas-container" style="min-height: 250px;">
+                    <canvas id="eda-chart-need"></canvas>
+                  </div>
+                </div>
+                <div id="eda-need-health-panel" class="eda-need-health-col">
+                  <!-- Dynamically populated by edaLab.js -->
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Section 4: Feature Engineering & Academic Insights -->
+          <!-- Section 4 & 5: Feature Engineering & Academic Insights -->
           <div class="dashboard-split" style="margin-bottom: 1.5rem;">
-            <div class="card">
-              <div class="card-header">
+            <div class="card eda-section-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">4. Feature Engineering Methodology</h3>
               </div>
               <div class="card-body">
@@ -1048,8 +1089,8 @@
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
+            <div class="card eda-section-card">
+              <div class="card-header eda-card-header">
                 <h3 class="card-title">5. Core Academic Insights</h3>
               </div>
               <div class="card-body">
@@ -1060,10 +1101,10 @@
             </div>
           </div>
 
-          <!-- Section 5: Searchable Paginated Dataset Records -->
-          <div class="card">
-            <div class="card-header flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-              <h3 class="card-title">6. Dataset Browser & Record Inspection</h3>
+          <!-- Section 6: Searchable Paginated Dataset Records -->
+          <div class="card eda-section-card">
+            <div class="card-header eda-card-header flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+              <h3 class="card-title">6. Dataset Browser &amp; Record Inspection</h3>
               <div class="flex items-center gap-2" style="flex-wrap: wrap;">
                 <input type="text" id="eda-search" class="form-control" placeholder="Search description, merchant, mode..." style="max-width: 250px;" />
                 <select id="eda-filter-category" class="form-control" style="max-width: 180px;">

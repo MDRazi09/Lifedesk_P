@@ -1663,6 +1663,418 @@
   border-radius: 9999px;
 }
 
+/* ==========================================================================
+   EDA Lab Data Science Studio (Hex / Observable / Linear Inspired)
+   ========================================================================== */
+.eda-hero-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.65rem 1.85rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 42%, #7c3aed 72%, #0891b2 100%);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 16px 34px -12px rgba(79, 70, 229, 0.45);
+}
+
+.eda-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.eda-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.eda-hero-left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.eda-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.eda-flask-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.eda-hero-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.eda-hero-subtitle {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 720px;
+  margin-bottom: 0.9rem;
+}
+
+.eda-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.eda-domain-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.eda-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.eda-btn-audit {
+  background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.eda-btn-audit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.eda-btn-download {
+  background: #ffffff;
+  color: #3730a3;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.eda-btn-download:hover {
+  background: #eef2ff;
+  transform: translateY(-1px);
+}
+
+.eda-btn-upload {
+  background: rgba(15, 23, 42, 0.28);
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.eda-btn-upload:hover,
+.eda-btn-upload.drag-over {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fde68a;
+  transform: translateY(-1px);
+}
+
+.eda-audit-live-badge {
+  background: #ecfdf5;
+  color: #047857;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* Color-Coded KPI Summary Cards */
+.eda-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.eda-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #6366f1;
+  border-radius: 15px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eda-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.1);
+}
+
+.kpi-theme-indigo { border-top-color: #4f46e5; }
+.kpi-theme-violet { border-top-color: #7c3aed; }
+.kpi-theme-emerald { border-top-color: #10b981; }
+.kpi-theme-amber { border-top-color: #f59e0b; }
+
+.eda-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.eda-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.eda-kpi-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.icon-theme-indigo { background: #eef2ff; color: #4f46e5; }
+.icon-theme-violet { background: #f5f3ff; color: #7c3aed; }
+.icon-theme-emerald { background: #ecfdf5; color: #10b981; }
+.icon-theme-amber { background: #fffbeb; color: #d97706; }
+
+.eda-kpi-value {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.eda-kpi-date {
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.eda-kpi-caption {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* Section Cards & Color Accents */
+.eda-section-card {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.eda-accent-emerald { border-top: 3px solid #10b981; }
+.eda-accent-indigo { border-top: 3px solid #4f46e5; }
+.eda-accent-violet { border-top: 3px solid #7c3aed; }
+.eda-accent-cyan { border-top: 3px solid #06b6d4; }
+
+.eda-card-header {
+  background: #ffffff;
+  padding: 1.05rem 1.35rem;
+}
+
+.eda-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Audit Health Scorecard Pills */
+.eda-audit-scorecard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.audit-pill-card {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px solid transparent;
+}
+
+.audit-pill-emerald { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.audit-pill-sky { background: #f0f9ff; border-color: #bae6fd; color: #075985; }
+.audit-pill-amber { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.audit-pill-violet { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+
+.audit-pill-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+}
+
+.audit-pill-metric {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.audit-takeaways {
+  padding-left: 1.15rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* Statistical Table Pill Highlights */
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-pill-indigo { background: #eef2ff; color: #3730a3; }
+.stat-pill-emerald { background: #ecfdf5; color: #065f46; }
+.stat-pill-teal { background: #f0fdfa; color: #115e59; }
+.stat-pill-amber { background: #fffbeb; color: #92400e; }
+.stat-pill-range { background: #f1f5f9; color: #334155; }
+
+/* Section 3 Heading & Wide Feature Card */
+.eda-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.eda-section-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4338ca;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.eda-chart-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.eda-chart-takeaway {
+  font-size: 0.8rem;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #6366f1;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+
+.eda-wide-feature-card {
+  grid-column: 1 / -1;
+}
+
+.eda-need-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .eda-need-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eda-need-health-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.health-tier-box {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.health-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.health-bar-track {
+  height: 8px;
+  width: 100%;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.health-bar-emerald {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 9999px;
+}
+
+.health-bar-rose {
+  height: 100%;
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
+  border-radius: 9999px;
+}
+
 /* Dashboard Action Lists */
 .dashboard-split {
   display: grid;
