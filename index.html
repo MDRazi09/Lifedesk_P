@@ -1099,40 +1099,140 @@
 
         <!-- 9. PROFILE VIEW -->
         <section id="view-profile" class="view-section">
-          <div style="max-width: 650px; margin: 0 auto;">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">User Profile Details</h3>
+          <div class="profile-hub-container">
+            <!-- Top Identity Hero Card -->
+            <div class="profile-hero-card">
+              <div class="profile-cover-banner" aria-hidden="true">
+                <div class="profile-cover-grid"></div>
               </div>
-              <div class="card-body">
-                <div class="form-group">
-                  <label class="form-label">Full Name</label>
-                  <input type="text" id="profile-display-name" class="form-control" readonly />
+              <div class="profile-hero-body">
+                <div class="profile-avatar-wrap">
+                  <div id="profile-hero-avatar" class="profile-hero-avatar">U</div>
+                  <span class="profile-status-dot" title="Session Active"></span>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Registered Email</label>
-                  <input type="email" id="profile-display-email" class="form-control" readonly />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Supabase Auth UID</label>
-                  <input type="text" id="profile-user-id" class="form-control" readonly style="font-family: monospace; font-size: 0.85rem;" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Account Created</label>
-                  <input type="text" id="profile-created-at" class="form-control" readonly />
+                <div class="profile-hero-meta">
+                  <div class="profile-hero-title-row">
+                    <h2 id="profile-hero-name" class="profile-hero-name">User</h2>
+                    <div class="profile-hero-badges">
+                      <span id="profile-account-badge" class="badge badge-success">Active Account</span>
+                      <span class="profile-sec-pill">🛡️ RLS Protected</span>
+                    </div>
+                  </div>
+                  <p id="profile-hero-email" class="profile-hero-email">user@lifedesk.com</p>
                 </div>
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Database & Security Information</h3>
+            <!-- Two-Column Bento Grid -->
+            <div class="profile-bento-grid">
+              <!-- Left Column: Account & Identity Details -->
+              <div class="card profile-bento-card profile-col-main">
+                <div class="card-header profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-header-icon icon-indigo" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div>
+                      <h3 class="card-title">User Profile Details</h3>
+                      <p class="profile-card-sub">Personal identity &amp; authentication metadata</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body profile-fields-body">
+                  <div class="profile-field-row">
+                    <label class="profile-field-label" for="profile-display-name">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      Full Name
+                    </label>
+                    <input type="text" id="profile-display-name" class="form-control profile-readonly-input" placeholder="LifeDesk User" readonly />
+                  </div>
+
+                  <div class="profile-field-row">
+                    <div class="profile-field-label-row">
+                      <label class="profile-field-label" for="profile-display-email">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Registered Email
+                      </label>
+                      <span id="profile-email-badge" class="badge badge-info">Verified</span>
+                    </div>
+                    <input type="email" id="profile-display-email" class="form-control profile-readonly-input" placeholder="name@example.com" readonly />
+                  </div>
+
+                  <div class="profile-field-row">
+                    <label class="profile-field-label" for="profile-user-id">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      Supabase Auth UID
+                    </label>
+                    <div class="profile-uid-wrap">
+                      <input type="text" id="profile-user-id" class="form-control profile-readonly-input profile-uid-input" placeholder="Not assigned" readonly />
+                      <button type="button" id="btn-copy-uid" class="btn btn-sm profile-copy-btn" title="Copy Auth UID">Copy</button>
+                    </div>
+                  </div>
+
+                  <div class="profile-field-row">
+                    <label class="profile-field-label" for="profile-created-at">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                      Account Created
+                    </label>
+                    <input type="text" id="profile-created-at" class="form-control profile-readonly-input" placeholder="—" readonly />
+                  </div>
+                </div>
               </div>
-              <div class="card-body" style="font-size: 0.9rem; line-height: 1.6;">
-                <p><strong>Database:</strong> PostgreSQL (Hosted on Supabase Cloud)</p>
-                <p><strong>Security Model:</strong> Row Level Security (RLS) active on all 7 tables.</p>
-                <p><strong>Data Isolation:</strong> Queries are restricted to <code>auth.uid() = user_id</code> to guarantee zero cross-user access.</p>
-                <p><strong>Normalization:</strong> 3NF (Third Normal Form) with foreign key relationships between Users, Assets, Maintenance, Documents, Bills, and Reminders.</p>
+
+              <!-- Right Column: Database & Security Architecture -->
+              <div class="card profile-bento-card profile-col-side">
+                <div class="card-header profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-header-icon icon-emerald" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                    </div>
+                    <div>
+                      <h3 class="card-title">Database &amp; Security</h3>
+                      <p class="profile-card-sub">System &amp; RLS trust architecture</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body profile-spec-list">
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Database Engine</span>
+                      <span class="profile-status-pill pill-emerald"><span class="spec-dot"></span> Connected</span>
+                    </div>
+                    <p class="profile-spec-desc">PostgreSQL (Hosted on Supabase Cloud)</p>
+                  </div>
+
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Security Model</span>
+                      <span class="badge badge-success">Enforced</span>
+                    </div>
+                    <p class="profile-spec-desc">Row Level Security (RLS) active on all 7 tables.</p>
+                  </div>
+
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Data Isolation</span>
+                      <span class="badge badge-info">Zero Cross-Access</span>
+                    </div>
+                    <p class="profile-spec-desc">Queries are restricted to <code class="profile-code-pill">auth.uid() = user_id</code> to guarantee zero cross-user access.</p>
+                  </div>
+
+                  <div class="profile-spec-tile">
+                    <div class="profile-spec-top">
+                      <span class="profile-spec-title">Normalization</span>
+                      <span class="badge badge-neutral">3NF</span>
+                    </div>
+                    <p class="profile-spec-desc">Third Normal Form with foreign key relationships across entities:</p>
+                    <div class="profile-entity-pills">
+                      <span class="profile-entity-pill">Users</span>
+                      <span class="profile-entity-pill">Assets</span>
+                      <span class="profile-entity-pill">Maintenance</span>
+                      <span class="profile-entity-pill">Documents</span>
+                      <span class="profile-entity-pill">Bills</span>
+                      <span class="profile-entity-pill">Reminders</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
