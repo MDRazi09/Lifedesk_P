@@ -6,7 +6,7 @@
   <title>LifeDesk — Your Personal Management System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/css/main.css" />
   <link rel="stylesheet" href="/src/css/layout.css" />
   <link rel="stylesheet" href="/src/css/components.css" />
@@ -26,67 +26,267 @@
   </div>
 
   <!-- Supabase Configuration Warning Banner -->
-  <div id="config-warning-banner" class="hidden" style="background: #fef3c7; color: #92400e; padding: 0.85rem 1.5rem; border-bottom: 2px solid #f59e0b; font-size: 0.9rem;">
-    <strong>⚠️ Supabase Configuration Missing:</strong> Please create a <code>.env.local</code> file in your project folder with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>. Check <code>.env.example</code> for details.
+  <div id="config-warning-banner" class="config-toast-banner hidden" role="alert">
+    <div class="config-toast-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="config-toast-text">
+      <strong>Supabase Configuration Missing:</strong> Please create a <code>.env.local</code> file in your project folder with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>. Check <code>.env.example</code> for details.
+    </div>
+    <button type="button" id="btn-dismiss-config-banner" class="config-toast-close" aria-label="Dismiss configuration warning">&times;</button>
   </div>
 
   <!-- AUTH / LANDING WRAPPER -->
-  <div id="auth-wrapper" class="auth-hero-section">
-    <div class="auth-logo">
-      <span>🗂️</span> LifeDesk
-    </div>
-    <div class="auth-subtitle">Your Integrated Personal Management System</div>
+  <div id="auth-wrapper" class="auth-split-layout">
 
-    <div class="auth-tabs">
-      <button id="tab-login" class="auth-tab active">Sign In</button>
-      <button id="tab-register" class="auth-tab">Create Account</button>
-    </div>
+    <!-- Left Panel: Atmospheric Brand & Value Showcase -->
+    <aside class="auth-showcase-panel">
+      <div class="auth-showcase-bg" aria-hidden="true">
+        <div class="auth-mesh-orb auth-mesh-orb-1"></div>
+        <div class="auth-mesh-orb auth-mesh-orb-2"></div>
+        <div class="auth-mesh-orb auth-mesh-orb-3"></div>
+        <div class="auth-dot-grid"></div>
+      </div>
 
-    <!-- Login Box -->
-    <div id="login-box">
-      <form id="login-form">
-        <div class="form-group text-left">
-          <label class="form-label" for="login-email">Email Address</label>
-          <input type="email" id="login-email" class="form-control" placeholder="name@example.com" required autocomplete="email" />
+      <div class="auth-showcase-content">
+        <div class="auth-brand-bar">
+          <div class="auth-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <path d="M14 17.5h7M17.5 14v7"/>
+            </svg>
+          </div>
+          <span class="auth-brand-name">LifeDesk</span>
+          <span class="auth-brand-pill">Personal OS</span>
         </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="login-password">Password</label>
-          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In to LifeDesk</button>
-      </form>
-    </div>
 
-    <!-- Register Box -->
-    <div id="register-box" class="hidden">
-      <form id="register-form">
-        <div class="form-group text-left">
-          <label class="form-label" for="register-name">Full Name</label>
-          <input type="text" id="register-name" class="form-control" placeholder="e.g. Rahul Sharma" required />
+        <div class="auth-hero-copy">
+          <h1 class="auth-hero-headline">Your entire life, organized in one calm workspace.</h1>
+          <p class="auth-hero-subheadline">
+            LifeDesk unifies daily tasks, expenses &amp; cashflow, asset warranties, recurring bills, and critical document expiries in a single private dashboard.
+          </p>
         </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="register-email">Email Address</label>
-          <input type="email" id="register-email" class="form-control" placeholder="name@example.com" required autocomplete="email" />
-        </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="register-password">Password (min 6 characters)</label>
-          <input type="password" id="register-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
-        </div>
-        <div class="form-group text-left">
-          <label class="form-label" for="register-confirm-password">Confirm Password</label>
-          <input type="password" id="register-confirm-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Create Account</button>
-      </form>
-    </div>
 
-    <!-- Explore Demo Option -->
-    <div class="auth-demo-prompt">
-      <p style="margin-bottom: 0.5rem;">Want to test LifeDesk before creating an account?</p>
-      <button type="button" id="btn-explore-demo" class="btn btn-secondary" style="width: 100%;">
-        🌟 Explore Demo Mode (Pre-populated Example Data)
-      </button>
-    </div>
+        <!-- Layered Glassmorphic UI Preview Widgets -->
+        <div class="auth-preview-stage" aria-hidden="true">
+          <!-- Widget 1: Daily Focus & Reminders -->
+          <div class="glass-widget glass-widget-focus">
+            <div class="glass-widget-header">
+              <span class="glass-widget-title">
+                <span class="status-dot dot-indigo"></span>
+                Today's Focus
+              </span>
+              <span class="glass-pill">3 Active</span>
+            </div>
+            <div class="glass-checklist">
+              <div class="glass-check-item done">
+                <span class="glass-check-box">✓</span>
+                <span class="glass-check-text">Review monthly budget &amp; UPI spend</span>
+                <span class="glass-tag tag-muted">Done</span>
+              </div>
+              <div class="glass-check-item">
+                <span class="glass-check-box"></span>
+                <span class="glass-check-text">Pay MSEDCL electricity bill</span>
+                <span class="glass-tag tag-danger">High</span>
+              </div>
+              <div class="glass-check-item">
+                <span class="glass-check-box"></span>
+                <span class="glass-check-text">Renew Bike PUC certificate</span>
+                <span class="glass-tag tag-amber">2d left</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget 2: Finance & Cashflow Summary -->
+          <div class="glass-widget glass-widget-finance">
+            <div class="glass-widget-header">
+              <span class="glass-widget-title">
+                <span class="status-dot dot-emerald"></span>
+                Monthly Cashflow
+              </span>
+              <span class="glass-delta">+61% saved</span>
+            </div>
+            <div class="glass-metric-row">
+              <div>
+                <div class="glass-metric-label">Income</div>
+                <div class="glass-metric-val">₹65,000</div>
+              </div>
+              <div class="glass-metric-divider"></div>
+              <div>
+                <div class="glass-metric-label">Expenses</div>
+                <div class="glass-metric-val text-rose-soft">₹24,999</div>
+              </div>
+            </div>
+            <div class="glass-progress-track">
+              <div class="glass-progress-fill" style="width: 38%;"></div>
+            </div>
+          </div>
+
+          <!-- Widget 3: Vault & Warranties -->
+          <div class="glass-widget glass-widget-vault">
+            <div class="glass-widget-header">
+              <span class="glass-widget-title">
+                <span class="status-dot dot-cyan"></span>
+                Vault &amp; Warranties
+              </span>
+              <span class="glass-pill">3NF Encrypted</span>
+            </div>
+            <div class="glass-vault-rows">
+              <div class="glass-vault-row">
+                <span>MacBook Air M2</span>
+                <span class="glass-tag tag-emerald">AppleCare+</span>
+              </div>
+              <div class="glass-vault-row">
+                <span>Health Insurance</span>
+                <span class="glass-tag tag-amber">Expiring Soon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-showcase-footer">
+          <div class="auth-trust-item">
+            <span class="trust-check">✓</span> Row-Level Security (RLS)
+          </div>
+          <div class="auth-trust-item">
+            <span class="trust-check">✓</span> Real-time Chart.js Analytics
+          </div>
+          <div class="auth-trust-item">
+            <span class="trust-check">✓</span> Built-in EDA Lab
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Clean High-Contrast Authentication Card -->
+    <main class="auth-form-panel">
+      <div class="auth-mobile-brand">
+        <div class="auth-brand-mark auth-brand-mark-dark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M14 17.5h7M17.5 14v7"/>
+          </svg>
+        </div>
+        <span class="auth-mobile-title">LifeDesk</span>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2 id="auth-card-heading" class="auth-card-title">Welcome back</h2>
+          <p id="auth-card-subtitle" class="auth-card-subtitle">Sign in to access your personal workspace.</p>
+        </div>
+
+        <!-- Segmented Pill Tabs -->
+        <div id="auth-tabs-container" class="auth-tabs" role="tablist">
+          <div class="auth-tab-indicator" aria-hidden="true"></div>
+          <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <!-- Login Box -->
+        <div id="login-box">
+          <form id="login-form" novalidate>
+            <div class="form-group text-left">
+              <label class="form-label" for="login-email">Email address</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="login-email" class="form-control auth-input" placeholder="name@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="login-password">Password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="login-password" class="form-control auth-input auth-input-pw" placeholder="Enter your password" required autocomplete="current-password" />
+                <button type="button" class="password-toggle-btn" data-target="login-password" aria-label="Show password" title="Show or hide password">
+                  <svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-auth-primary">Sign In to LifeDesk</button>
+          </form>
+        </div>
+
+        <!-- Register Box -->
+        <div id="register-box" class="hidden">
+          <form id="register-form" novalidate>
+            <div class="form-group text-left">
+              <label class="form-label" for="register-name">Full name</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" id="register-name" class="form-control auth-input" placeholder="e.g. Rahul Sharma" required />
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="register-email">Email address</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="register-email" class="form-control auth-input" placeholder="name@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="register-password">Password <span class="label-hint">(min 6 characters)</span></label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="register-password" class="form-control auth-input auth-input-pw" placeholder="Create a password" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="password-toggle-btn" data-target="register-password" aria-label="Show password" title="Show or hide password">
+                  <svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group text-left">
+              <label class="form-label" for="register-confirm-password">Confirm password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <input type="password" id="register-confirm-password" class="form-control auth-input auth-input-pw" placeholder="Re-enter password" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="password-toggle-btn" data-target="register-confirm-password" aria-label="Show password" title="Show or hide password">
+                  <svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-auth-primary">Create Account</button>
+          </form>
+        </div>
+
+        <!-- Explore Demo Card -->
+        <div class="auth-demo-card">
+          <div class="auth-demo-card-top">
+            <span class="auth-demo-badge">✨ Instant Sandbox</span>
+            <span class="auth-demo-hint">No account required</span>
+          </div>
+          <p class="auth-demo-desc">Want to test LifeDesk before creating an account?</p>
+          <button type="button" id="btn-explore-demo" class="btn btn-demo-cta">
+            <span>Explore Demo Mode</span>
+            <span class="demo-sub-label">(Pre-populated Example Data)</span>
+          </button>
+        </div>
+      </div>
+    </main>
   </div>
 
   <!-- AUTHENTICATED APP SHELL -->
