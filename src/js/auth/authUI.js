@@ -4,6 +4,7 @@
  */
 import { signUp, signIn, signOut } from './authService.js';
 import { showToast, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
+import { setInteractiveHeadingText } from '../utils/textRepel.js';
 
 export function setupAuthUI() {
   const loginForm = document.getElementById('login-form');
@@ -53,7 +54,7 @@ export function setupAuthUI() {
       tabLogin.setAttribute('aria-selected', 'true');
       tabRegister.setAttribute('aria-selected', 'false');
       if (authTabsContainer) authTabsContainer.classList.remove('register-active');
-      if (authHeading) authHeading.textContent = 'Welcome back';
+      if (authHeading) setInteractiveHeadingText(authHeading, 'Welcome back');
       if (authSubtitle) authSubtitle.textContent = 'Sign in to access your personal workspace.';
       loginBox.classList.remove('hidden');
       registerBox.classList.add('hidden');
@@ -67,7 +68,7 @@ export function setupAuthUI() {
       tabRegister.setAttribute('aria-selected', 'true');
       tabLogin.setAttribute('aria-selected', 'false');
       if (authTabsContainer) authTabsContainer.classList.add('register-active');
-      if (authHeading) authHeading.textContent = 'Create your workspace';
+      if (authHeading) setInteractiveHeadingText(authHeading, 'Create your workspace');
       if (authSubtitle) authSubtitle.textContent = 'Start organizing your finances, assets, and tasks.';
       registerBox.classList.remove('hidden');
       loginBox.classList.add('hidden');
