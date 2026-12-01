@@ -5,6 +5,7 @@
  */
 import { supabase, isConfigured } from '../config/supabase.js';
 import { getCurrentUser } from '../auth/authService.js';
+import { isDemoMode, getDemoData, addDemoAsset, updateDemoAsset, deleteDemoAsset } from './demoData.js';
 import { formatCurrency, formatDate, getExpiryBadge, escapeHtml } from '../utils/formatters.js';
 import { showToast, openModal, closeModal, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
 
@@ -16,6 +17,13 @@ export function setOnAssetsChanged(callback) {
 }
 
 export async function fetchAssets() {
+  if (isDemoMode()) {
+    assetsCache = getDemoData().assets || [];
+    renderAssetsTable(assetsCache);
+    if (onDataChangedCallback) onDataChangedCallback(assetsCache);
+    return assetsCache;
+  }
+
   const user = getCurrentUser();
   if (!user || !isConfigured || !supabase) {
     assetsCache = [];
@@ -138,6 +146,28 @@ export function openAssetModal(item = null) {
 }
 
 export async function saveAsset(formData) {
+  if (isDemoMode()) {
+    const id = formData.id;
+    const payload = {
+      asset_name: formData.asset_name,
+      category: formData.category,
+      purchase_date: formData.purchase_date || null,
+      purchase_price: parseFloat(formData.purchase_price) || 0,
+      warranty_end_date: formData.warranty_end_date || null,
+      notes: formData.notes
+    };
+
+    if (id) {
+      updateDemoAsset({ asset_id: id, ...payload });
+      showToast('Demo asset updated (Demo Mode)', 'info');
+    } else {
+      addDemoAsset(payload);
+      showToast('Demo asset added (Demo Mode)', 'info');
+    }
+    await fetchAssets();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) throw new Error('You must be signed in to save records.');
 
@@ -172,6 +202,13 @@ export async function saveAsset(formData) {
 }
 
 export async function deleteAsset(id) {
+  if (isDemoMode()) {
+    deleteDemoAsset(id);
+    showToast('Demo asset removed (Demo Mode)', 'info');
+    await fetchAssets();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 

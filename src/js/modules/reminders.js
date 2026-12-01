@@ -5,6 +5,7 @@
  */
 import { supabase, isConfigured } from '../config/supabase.js';
 import { getCurrentUser } from '../auth/authService.js';
+import { isDemoMode, getDemoData, addDemoReminder, updateDemoReminder, deleteDemoReminder } from './demoData.js';
 import { formatDate, getPriorityBadge, getStatusBadge, daysFromToday, escapeHtml } from '../utils/formatters.js';
 import { showToast, openModal, closeModal, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
 
@@ -16,6 +17,13 @@ export function setOnRemindersChanged(callback) {
 }
 
 export async function fetchReminders() {
+  if (isDemoMode()) {
+    remindersCache = getDemoData().reminders || [];
+    renderRemindersTable(remindersCache);
+    if (onDataChangedCallback) onDataChangedCallback(remindersCache);
+    return remindersCache;
+  }
+
   const user = getCurrentUser();
   if (!user || !isConfigured || !supabase) {
     remindersCache = [];
@@ -165,6 +173,13 @@ export function openReminderModal(item = null) {
 }
 
 export async function updateReminderStatus(id, newStatus) {
+  if (isDemoMode()) {
+    updateDemoReminder({ reminder_id: id, status: newStatus });
+    showToast(`Reminder marked as ${newStatus} (Demo Mode)`, 'success');
+    await fetchReminders();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 
@@ -185,6 +200,27 @@ export async function updateReminderStatus(id, newStatus) {
 }
 
 export async function saveReminder(formData) {
+  if (isDemoMode()) {
+    const id = formData.id;
+    const payload = {
+      title: formData.title,
+      due_date: formData.due_date,
+      priority: formData.priority,
+      status: formData.status,
+      notes: formData.notes
+    };
+
+    if (id) {
+      updateDemoReminder({ reminder_id: id, ...payload });
+      showToast('Demo reminder updated (Demo Mode)', 'info');
+    } else {
+      addDemoReminder(payload);
+      showToast('Demo reminder added (Demo Mode)', 'info');
+    }
+    await fetchReminders();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) throw new Error('You must be signed in to save records.');
 
@@ -218,6 +254,13 @@ export async function saveReminder(formData) {
 }
 
 export async function deleteReminder(id) {
+  if (isDemoMode()) {
+    deleteDemoReminder(id);
+    showToast('Demo reminder deleted (Demo Mode)', 'info');
+    await fetchReminders();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 

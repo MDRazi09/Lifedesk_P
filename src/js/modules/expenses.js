@@ -5,6 +5,7 @@
  */
 import { supabase, isConfigured } from '../config/supabase.js';
 import { getCurrentUser } from '../auth/authService.js';
+import { isDemoMode, getDemoData, addDemoExpense, updateDemoExpense, deleteDemoExpense } from './demoData.js';
 import { formatCurrency, formatDate, escapeHtml } from '../utils/formatters.js';
 import { showToast, openModal, closeModal, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
 
@@ -16,6 +17,13 @@ export function setOnExpensesChanged(callback) {
 }
 
 export async function fetchExpenses() {
+  if (isDemoMode()) {
+    expensesCache = getDemoData().expenses || [];
+    renderExpensesTable(expensesCache);
+    if (onDataChangedCallback) onDataChangedCallback(expensesCache);
+    return expensesCache;
+  }
+
   const user = getCurrentUser();
   if (!user || !isConfigured || !supabase) {
     expensesCache = [];
@@ -150,6 +158,28 @@ export function openExpenseModal(item = null) {
 }
 
 export async function saveExpense(formData) {
+  if (isDemoMode()) {
+    const id = formData.id;
+    const payload = {
+      amount: parseFloat(formData.amount),
+      type: formData.type || 'Expense',
+      category: formData.category,
+      expense_date: formData.expense_date,
+      payment_mode: formData.payment_mode || 'UPI',
+      note: formData.note
+    };
+
+    if (id) {
+      updateDemoExpense({ expense_id: id, ...payload });
+      showToast('Demo record updated (Demo Mode)', 'info');
+    } else {
+      addDemoExpense(payload);
+      showToast('Demo record added (Demo Mode)', 'info');
+    }
+    await fetchExpenses();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) throw new Error('You must be signed in to save records.');
 
@@ -184,6 +214,13 @@ export async function saveExpense(formData) {
 }
 
 export async function deleteExpense(id) {
+  if (isDemoMode()) {
+    deleteDemoExpense(id);
+    showToast('Demo record removed (Demo Mode)', 'info');
+    await fetchExpenses();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 

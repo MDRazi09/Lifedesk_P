@@ -6,6 +6,7 @@
 import { supabase, isConfigured } from '../config/supabase.js';
 import { getCurrentUser } from '../auth/authService.js';
 import { getCachedAssets } from './assets.js';
+import { isDemoMode, getDemoData, addDemoMaintenance, updateDemoMaintenance, deleteDemoMaintenance } from './demoData.js';
 import { formatCurrency, formatDate, escapeHtml } from '../utils/formatters.js';
 import { showToast, openModal, closeModal, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
 
@@ -17,6 +18,13 @@ export function setOnMaintenanceChanged(callback) {
 }
 
 export async function fetchMaintenance() {
+  if (isDemoMode()) {
+    maintenanceCache = getDemoData().maintenance || [];
+    renderMaintenanceTable(maintenanceCache);
+    if (onDataChangedCallback) onDataChangedCallback(maintenanceCache);
+    return maintenanceCache;
+  }
+
   const user = getCurrentUser();
   if (!user || !isConfigured || !supabase) {
     maintenanceCache = [];
@@ -153,6 +161,26 @@ export function openMaintenanceModal(item = null) {
 }
 
 export async function saveMaintenance(formData) {
+  if (isDemoMode()) {
+    const id = formData.id;
+    const payload = {
+      asset_id: formData.asset_id || null,
+      service_date: formData.service_date,
+      description: formData.description,
+      cost: parseFloat(formData.cost) || 0
+    };
+
+    if (id) {
+      updateDemoMaintenance({ maintenance_id: id, ...payload });
+      showToast('Demo maintenance updated (Demo Mode)', 'info');
+    } else {
+      addDemoMaintenance(payload);
+      showToast('Demo maintenance added (Demo Mode)', 'info');
+    }
+    await fetchMaintenance();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) throw new Error('You must be signed in to save records.');
 
@@ -185,6 +213,13 @@ export async function saveMaintenance(formData) {
 }
 
 export async function deleteMaintenance(id) {
+  if (isDemoMode()) {
+    deleteDemoMaintenance(id);
+    showToast('Demo maintenance removed (Demo Mode)', 'info');
+    await fetchMaintenance();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 

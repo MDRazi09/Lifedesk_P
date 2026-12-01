@@ -14,6 +14,17 @@
 </head>
 <body>
 
+  <!-- Demo Mode Banner -->
+  <div id="demo-mode-banner" class="demo-mode-banner hidden">
+    <div>
+      <span class="demo-pill">🌟 DEMO DATA</span>
+      <span>You are viewing realistic example records. Personal database is unaffected.</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-exit-demo" class="btn btn-sm btn-secondary" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3);">Exit Demo</button>
+    </div>
+  </div>
+
   <!-- Supabase Configuration Warning Banner -->
   <div id="config-warning-banner" class="hidden" style="background: #fef3c7; color: #92400e; padding: 0.85rem 1.5rem; border-bottom: 2px solid #f59e0b; font-size: 0.9rem;">
     <strong>⚠️ Supabase Configuration Missing:</strong> Please create a <code>.env.local</code> file in your project folder with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>. Check <code>.env.example</code> for details.
@@ -68,6 +79,14 @@
         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Create Account</button>
       </form>
     </div>
+
+    <!-- Explore Demo Option -->
+    <div class="auth-demo-prompt">
+      <p style="margin-bottom: 0.5rem;">Want to test LifeDesk before creating an account?</p>
+      <button type="button" id="btn-explore-demo" class="btn btn-secondary" style="width: 100%;">
+        🌟 Explore Demo Mode (Pre-populated Example Data)
+      </button>
+    </div>
   </div>
 
   <!-- AUTHENTICATED APP SHELL -->
@@ -108,6 +127,9 @@
         <a class="nav-link" data-view="reports">
           <span class="icon">📈</span> Analytics & Reports
         </a>
+        <a class="nav-link" data-view="eda">
+          <span class="icon">🔬</span> EDA Lab
+        </a>
         <a class="nav-link" data-view="profile">
           <span class="icon">👤</span> Profile
         </a>
@@ -133,7 +155,8 @@
           <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
           <h1 id="current-page-title" class="page-title">Dashboard Overview</h1>
         </div>
-        <div class="topbar-right">
+        <div class="topbar-right flex items-center gap-2">
+          <button id="btn-toggle-demo-topbar" class="btn btn-sm btn-secondary" title="Explore sample data">🌟 Demo Mode</button>
           <button class="btn btn-sm btn-secondary btn-logout">Sign Out</button>
         </div>
       </header>
@@ -395,6 +418,7 @@
               <table class="data-table">
                 <thead>
                   <tr>
+                    <th style="width: 70px; text-align: center;">File</th>
                     <th>Document Name</th>
                     <th>Category</th>
                     <th>Issue Date</th>
@@ -608,6 +632,219 @@
                 <div class="chart-canvas-container">
                   <canvas id="chart-reports-asset-cat"></canvas>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDA LAB VIEW (Data Analytics & Exploratory Data Analysis) -->
+        <section id="view-eda" class="view-section">
+          <!-- Dataset Overview Header -->
+          <div class="card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
+            <div class="card-body" style="padding: 1.25rem 1.5rem;">
+              <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+                <div>
+                  <h2 style="font-size: 1.35rem; font-weight: 700; color: #1e1b4b; margin-bottom: 0.25rem;">
+                    🔬 LifeDesk Exploratory Data Analysis (EDA) Lab
+                  </h2>
+                  <p class="text-muted" style="margin: 0; font-size: 0.9rem;">
+                    Academic dataset analytics suite evaluating <strong>1,100 synthetic personal finance records</strong> across DBMS 3NF entity structures, data cleaning audits, descriptive statistics, and interactive Chart.js visualizations.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+                  <button id="btn-eda-simulate-clean" class="btn btn-sm btn-secondary" title="Run non-destructive audit test">🧹 Run Cleaning Audit</button>
+                  <button id="btn-eda-download-csv" class="btn btn-sm btn-primary" title="Download synthetic dataset as CSV">⬇️ Download CSV</button>
+                  <label class="btn btn-sm btn-secondary" style="margin: 0; cursor: pointer;" title="Upload custom CSV for client-side evaluation">
+                    📂 Upload Custom CSV
+                    <input type="file" id="eda-csv-upload-input" accept=".csv" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overview Stat Cards -->
+          <div class="stat-grid" style="margin-bottom: 1.5rem;">
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Total Analyzed Records</div>
+                <div id="eda-total-rows" class="stat-value">1,100</div>
+              </div>
+              <div class="stat-icon primary">🔢</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Feature Columns</div>
+                <div id="eda-total-cols" class="stat-value">12</div>
+              </div>
+              <div class="stat-icon info">📐</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Sample Total Spend</div>
+                <div id="eda-total-spend" class="stat-value text-danger">₹0.00</div>
+              </div>
+              <div class="stat-icon danger">💳</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info">
+                <div class="stat-label">Dataset Time Horizon</div>
+                <div id="eda-date-range" class="stat-value" style="font-size: 1rem; line-height: 1.4;">2024-01-01 to 2026-11-20</div>
+              </div>
+              <div class="stat-icon warning">📅</div>
+            </div>
+          </div>
+
+          <!-- Section 1: Data Cleaning & Integrity Summary -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">1. Data Quality & Cleaning Audit Summary</h3>
+            </div>
+            <div class="card-body">
+              <div id="eda-cleaning-summary">
+                <!-- Dynamically populated by edaLab.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Descriptive Statistics Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">2. Parametric Descriptive Statistics</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Variable (Feature)</th>
+                    <th>Count (N)</th>
+                    <th>Mean (μ)</th>
+                    <th>Median (Q2)</th>
+                    <th>Std Dev (σ)</th>
+                    <th>Min</th>
+                    <th>Max</th>
+                  </tr>
+                </thead>
+                <tbody id="eda-stats-tbody">
+                  <!-- Dynamically populated by edaLab.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section 3: Visualizations Grid -->
+          <div class="card-header" style="padding-left: 0; padding-right: 0; margin-bottom: 0.75rem;">
+            <h3 class="card-title" style="font-size: 1.15rem;">3. Interactive Exploratory Visualizations</h3>
+          </div>
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Monthly Expenditure Trend</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="eda-chart-monthly"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Spending by Category Distribution</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="eda-chart-category"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Payment Mode Share</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="eda-chart-payment"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3 class="card-title">Need Classification (Essential vs Non-Essential)</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-container">
+                  <canvas id="eda-chart-need"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Feature Engineering & Academic Insights -->
+          <div class="dashboard-split" style="margin-bottom: 1.5rem;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">4. Feature Engineering Methodology</h3>
+              </div>
+              <div class="card-body">
+                <div id="eda-feature-engineering">
+                  <!-- Dynamically populated by edaLab.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">5. Core Academic Insights</h3>
+              </div>
+              <div class="card-body">
+                <div id="eda-insights-container">
+                  <!-- Dynamically populated by edaLab.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Searchable Paginated Dataset Records -->
+          <div class="card">
+            <div class="card-header flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+              <h3 class="card-title">6. Dataset Browser & Record Inspection</h3>
+              <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+                <input type="text" id="eda-search" class="form-control" placeholder="Search description, merchant, mode..." style="max-width: 250px;" />
+                <select id="eda-filter-category" class="form-control" style="max-width: 180px;">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Record ID</th>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Mode</th>
+                    <th class="text-right">Amount (₹)</th>
+                    <th>Need Tier</th>
+                  </tr>
+                </thead>
+                <tbody id="eda-table-body">
+                  <!-- Dynamically populated by edaLab.js -->
+                </tbody>
+              </table>
+            </div>
+            <div class="card-body flex items-center justify-between" style="border-top: 1px solid var(--border-color); padding: 0.85rem 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+              <span id="eda-showing-count" class="text-muted" style="font-size: 0.85rem;">Showing records...</span>
+              <div class="flex items-center gap-2">
+                <button id="eda-prev-page" class="btn btn-sm btn-secondary">◀ Prev</button>
+                <span id="eda-page-info" class="font-semibold" style="font-size: 0.85rem;">Page 1 of 1</span>
+                <button id="eda-next-page" class="btn btn-sm btn-secondary">Next ▶</button>
               </div>
             </div>
           </div>
@@ -835,6 +1072,12 @@
             <label class="form-label" for="document-notes">Notes / Reference ID</label>
             <input type="text" id="document-notes" class="form-control" placeholder="e.g. Policy number, issuing authority..." />
           </div>
+
+          <div class="form-group">
+            <label class="form-label" for="document-file">Attach Picture or Document (JPG, PNG, WebP, PDF — Max 5MB)</label>
+            <input type="file" id="document-file" class="form-control" accept="image/jpeg,image/png,image/webp,application/pdf" capture="environment" />
+          </div>
+          <div id="doc-file-preview-zone" class="hidden" style="margin-bottom: 0.5rem;"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
@@ -999,6 +1242,24 @@
           <button type="submit" class="btn btn-primary">Save Maintenance Log</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 7. Document Lightbox Modal -->
+  <div id="modal-lightbox" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="lightbox-modal-title" class="modal-title">Document Attachment</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="lightbox-body"></div>
+      </div>
+      <div class="modal-footer">
+        <a id="lightbox-download-btn" href="#" download class="btn btn-primary" target="_blank">⬇️ Download File</a>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
     </div>
   </div>
 

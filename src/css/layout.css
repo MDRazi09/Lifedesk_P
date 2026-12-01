@@ -225,6 +225,35 @@
   z-index: 35;
 }
 
+/* Demo Mode Alert Banner */
+.demo-mode-banner {
+  background: linear-gradient(90deg, #1e1b4b 0%, #3730a3 50%, #4338ca 100%);
+  color: #ffffff;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 8px rgba(30, 27, 75, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.demo-mode-banner .demo-pill {
+  background: rgba(254, 240, 138, 0.25);
+  color: #fef08a;
+  border: 1px solid rgba(254, 240, 138, 0.4);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-right: 0.5rem;
+  display: inline-block;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 900px) {
   .sidebar {

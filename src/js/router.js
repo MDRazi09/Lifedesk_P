@@ -49,6 +49,7 @@ export function navigateTo(viewName) {
       reminders: 'Reminders & Tasks',
       maintenance: 'Maintenance Records',
       reports: 'Analytics & Visualization Reports',
+      eda: 'EDA Lab & Exploratory Analytics',
       profile: 'User Profile & Settings'
     };
     pageTitle.textContent = titles[viewName] || 'LifeDesk';

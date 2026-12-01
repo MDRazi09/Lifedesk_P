@@ -5,6 +5,7 @@
  */
 import { supabase, isConfigured } from '../config/supabase.js';
 import { getCurrentUser } from '../auth/authService.js';
+import { isDemoMode, getDemoData, addDemoBill, updateDemoBill, deleteDemoBill } from './demoData.js';
 import { formatCurrency, formatDate, getStatusBadge, daysFromToday, escapeHtml } from '../utils/formatters.js';
 import { showToast, openModal, closeModal, setButtonLoading, showFormError, clearFormError } from '../utils/dom.js';
 
@@ -16,6 +17,13 @@ export function setOnBillsChanged(callback) {
 }
 
 export async function fetchBills() {
+  if (isDemoMode()) {
+    billsCache = getDemoData().bills || [];
+    renderBillsTable(billsCache);
+    if (onDataChangedCallback) onDataChangedCallback(billsCache);
+    return billsCache;
+  }
+
   const user = getCurrentUser();
   if (!user || !isConfigured || !supabase) {
     billsCache = [];
@@ -166,6 +174,13 @@ export function openBillModal(item = null) {
 }
 
 export async function updateBillStatus(id, newStatus) {
+  if (isDemoMode()) {
+    updateDemoBill({ bill_id: id, status: newStatus });
+    showToast(`Bill marked as ${newStatus} (Demo Mode)`, 'success');
+    await fetchBills();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 
@@ -186,6 +201,28 @@ export async function updateBillStatus(id, newStatus) {
 }
 
 export async function saveBill(formData) {
+  if (isDemoMode()) {
+    const id = formData.id;
+    const payload = {
+      bill_name: formData.bill_name,
+      amount: parseFloat(formData.amount),
+      due_date: formData.due_date,
+      status: formData.status,
+      category: formData.category || 'Utilities',
+      notes: formData.notes
+    };
+
+    if (id) {
+      updateDemoBill({ bill_id: id, ...payload });
+      showToast('Demo bill updated (Demo Mode)', 'info');
+    } else {
+      addDemoBill(payload);
+      showToast('Demo bill added (Demo Mode)', 'info');
+    }
+    await fetchBills();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) throw new Error('You must be signed in to save records.');
 
@@ -220,6 +257,13 @@ export async function saveBill(formData) {
 }
 
 export async function deleteBill(id) {
+  if (isDemoMode()) {
+    deleteDemoBill(id);
+    showToast('Demo bill deleted (Demo Mode)', 'info');
+    await fetchBills();
+    return;
+  }
+
   const user = getCurrentUser();
   if (!user) return;
 

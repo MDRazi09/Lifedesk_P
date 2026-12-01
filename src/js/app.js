@@ -12,9 +12,11 @@ import { setupBillsUI, fetchBills, setOnBillsChanged, getCachedBills } from './m
 import { setupRemindersUI, fetchReminders, setOnRemindersChanged, getCachedReminders } from './modules/reminders.js';
 import { setupMaintenanceUI, fetchMaintenance, setOnMaintenanceChanged } from './modules/maintenance.js';
 import { setupDashboardUI, updateDashboard } from './modules/dashboard.js';
+import { initEdaLab } from './modules/edaLab.js';
+import { isDemoMode, enableDemoMode, disableDemoMode } from './modules/demoData.js';
 import { renderExpenseCategoryChart, renderMonthlyTrendChart, renderAssetCategoryChart } from './charts/dashboardCharts.js';
 import { isConfigured } from './config/supabase.js';
-import { closeModal } from './utils/dom.js';
+import { closeModal, showToast } from './utils/dom.js';
 import { formatDate, formatCurrency } from './utils/formatters.js';
 
 async function bootstrap() {
@@ -30,6 +32,7 @@ async function bootstrap() {
   setupBillsUI();
   setupRemindersUI();
   setupMaintenanceUI();
+  setupDemoModeUI();
   setupGlobalModals();
 
   // Show config warning if .env.local keys are missing
@@ -57,6 +60,8 @@ async function bootstrap() {
       updateDashboard();
     } else if (viewName === 'reports') {
       updateReportsView();
+    } else if (viewName === 'eda') {
+      initEdaLab();
     } else if (viewName === 'profile') {
       updateProfileView();
     }
@@ -66,6 +71,13 @@ async function bootstrap() {
   onAuthChange((user, profile) => {
     const authWrapper = document.getElementById('auth-wrapper');
     const appShell = document.getElementById('app-shell');
+
+    // If logging into a real account, exit demo mode
+    if (isDemoMode()) {
+      disableDemoMode();
+      const banner = document.getElementById('demo-mode-banner');
+      if (banner) banner.classList.add('hidden');
+    }
 
     if (user) {
       if (authWrapper) authWrapper.classList.add('hidden');
@@ -85,13 +97,111 @@ async function bootstrap() {
       loadAllUserData();
       navigateTo('dashboard');
     } else {
-      if (authWrapper) authWrapper.classList.remove('hidden');
-      if (appShell) appShell.classList.add('hidden');
+      if (!isDemoMode()) {
+        if (authWrapper) authWrapper.classList.remove('hidden');
+        if (appShell) appShell.classList.add('hidden');
+      }
     }
   });
 
   // Check initial session
   await initAuth();
+}
+
+/**
+ * Setup Demo Mode toggles and event handlers
+ */
+function setupDemoModeUI() {
+  const btnExplore = document.getElementById('btn-explore-demo');
+  const btnToggleTopbar = document.getElementById('btn-toggle-demo-topbar');
+  const btnExit = document.getElementById('btn-exit-demo');
+
+  if (btnExplore) {
+    btnExplore.addEventListener('click', enterDemoMode);
+  }
+
+  if (btnToggleTopbar) {
+    btnToggleTopbar.addEventListener('click', () => {
+      if (isDemoMode()) {
+        exitDemoMode();
+      } else {
+        enterDemoMode();
+      }
+    });
+  }
+
+  if (btnExit) {
+    btnExit.addEventListener('click', exitDemoMode);
+  }
+}
+
+function enterDemoMode() {
+  enableDemoMode();
+
+  // Show demo banner
+  const banner = document.getElementById('demo-mode-banner');
+  if (banner) banner.classList.remove('hidden');
+
+  // Update topbar button text
+  const btnToggleTopbar = document.getElementById('btn-toggle-demo-topbar');
+  if (btnToggleTopbar) btnToggleTopbar.textContent = '↩ Exit Demo';
+
+  // Ensure app shell is visible and auth screen is hidden
+  const authWrapper = document.getElementById('auth-wrapper');
+  const appShell = document.getElementById('app-shell');
+  if (authWrapper) authWrapper.classList.add('hidden');
+  if (appShell) appShell.classList.remove('hidden');
+
+  // Update sidebar profile to show Demo Mode identity
+  const nameEl = document.getElementById('sidebar-user-name');
+  const emailEl = document.getElementById('sidebar-user-email');
+  const avatarEl = document.getElementById('sidebar-user-avatar');
+  if (nameEl) nameEl.textContent = 'Demo Explorer';
+  if (emailEl) emailEl.textContent = 'demo@lifedesk.local';
+  if (avatarEl) avatarEl.textContent = '🌟';
+
+  showToast('Switched to Demo Mode (Example Data)', 'info');
+
+  // Load demo data into caches and update UI
+  loadAllUserData();
+  navigateTo('dashboard');
+}
+
+function exitDemoMode() {
+  disableDemoMode();
+
+  // Hide demo banner
+  const banner = document.getElementById('demo-mode-banner');
+  if (banner) banner.classList.add('hidden');
+
+  // Update topbar button text
+  const btnToggleTopbar = document.getElementById('btn-toggle-demo-topbar');
+  if (btnToggleTopbar) btnToggleTopbar.textContent = '🌟 Demo Mode';
+
+  const user = getCurrentUser();
+  const profile = getCurrentProfile();
+
+  if (user) {
+    // Restore real user identity
+    const nameEl = document.getElementById('sidebar-user-name');
+    const emailEl = document.getElementById('sidebar-user-email');
+    const avatarEl = document.getElementById('sidebar-user-avatar');
+    const displayName = profile?.fullName || user.email.split('@')[0];
+    if (nameEl) nameEl.textContent = displayName;
+    if (emailEl) emailEl.textContent = user.email;
+    if (avatarEl) avatarEl.textContent = displayName.charAt(0).toUpperCase();
+
+    showToast('Exited Demo Mode. Loaded your personal records.', 'success');
+    loadAllUserData();
+    navigateTo('dashboard');
+  } else {
+    // User wasn't signed in, go back to auth screen
+    const authWrapper = document.getElementById('auth-wrapper');
+    const appShell = document.getElementById('app-shell');
+    if (authWrapper) authWrapper.classList.remove('hidden');
+    if (appShell) appShell.classList.add('hidden');
+    showToast('Exited Demo Mode', 'info');
+  }
 }
 
 async function loadAllUserData() {
